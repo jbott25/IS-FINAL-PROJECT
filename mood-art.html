@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Mood Art Generator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #23312f;
+      --muted: #66736d;
+      --paper: #fbfaf5;
+      --card: #ffffff;
+      --line: #e6e8df;
+      --accent: #39786d;
+      --accent-dark: #285d54;
+      --shadow: 0 18px 48px rgba(48, 66, 59, .10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 42px 20px 56px;
+      background: radial-gradient(ellipse at top, #f1f6e9 0, var(--paper) 48rem);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main { width: min(100%, 1050px); margin: 0 auto; }
+
+    .intro { max-width: 680px; margin: 0 auto 30px; text-align: center; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent-dark);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.05;
+    }
+    .intro-copy { margin: 15px auto 0; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
+
+    .panel {
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.86);
+      box-shadow: var(--shadow);
+    }
+
+    fieldset { margin: 0; padding: 0; border: 0; }
+    legend { margin-bottom: 16px; font-size: 1rem; font-weight: 700; }
+    .moods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .mood-button {
+      display: flex;
+      min-height: 58px;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 650;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+    .mood-button:hover { transform: translateY(-2px); border-color: #9bbab0; box-shadow: 0 6px 16px rgba(48,66,59,.08); }
+    .mood-button[aria-pressed="true"] { border-color: var(--accent); background: #eef6f1; box-shadow: inset 0 0 0 1px var(--accent); }
+    .mood-icon { font-size: 1.35rem; line-height: 1; }
+    button:focus-visible { outline: 3px solid #e0a848; outline-offset: 3px; }
+
+    .result {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(230px, .65fr);
+      gap: 26px;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 27px;
+      border-top: 1px solid var(--line);
+    }
+    .art-frame {
+      overflow: hidden;
+      border: 1px solid rgba(35,49,47,.08);
+      border-radius: 18px;
+      background: #e9eee8;
+      box-shadow: 0 10px 28px rgba(48,66,59,.12);
+    }
+    .art-frame svg { display: block; width: 100%; height: auto; }
+    .result-copy { padding: 4px 4px 4px 0; }
+    .result-copy h2 { margin: 0 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; }
+    .result-copy p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .action-button {
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .action-button:hover { background: var(--accent-dark); }
+    .action-button.secondary { background: transparent; color: var(--accent-dark); }
+    .action-button.secondary:hover { background: #eef6f1; }
+    .note { margin: 24px 0 0; color: var(--muted); font-size: .88rem; text-align: center; }
+
+    @media (max-width: 700px) {
+      body { padding: 28px 14px 36px; }
+      .moods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .result { grid-template-columns: 1fr; gap: 18px; }
+    }
+    @media (max-width: 390px) {
+      .mood-button { padding: 11px 10px; font-size: .94rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">A small creative pause</p>
+      <h1>Mood Art Generator</h1>
+      <p class="intro-copy">Choose a feeling, and make a little abstract artwork in its colors. There are no right or wrong moods.</p>
+    </header>
+
+    <section class="panel" aria-label="Mood art generator">
+      <fieldset>
+        <legend>How are you feeling right now?</legend>
+        <div class="moods" id="moods">
+          <button class="mood-button" type="button" data-mood="joyful" aria-pressed="false"><span class="mood-icon" aria-hidden="true">☀️</span> Joyful</button>
+          <button class="mood-button" type="button" data-mood="calm" aria-pressed="false"><span class="mood-icon" aria-hidden="true">🌿</span> Calm</button>
+          <button class="mood-button" type="button" data-mood="sad" aria-pressed="false"><span class="mood-icon" aria-hidden="true">🌧️</span> Sad</button>
+          <button class="mood-button" type="button" data-mood="energetic" aria-pressed="false"><span class="mood-icon" aria-hidden="true">⚡</span> Energetic</button>
+          <button class="mood-button" type="button" data-mood="overwhelmed" aria-pressed="false"><span class="mood-icon" aria-hidden="true">☁️</span> Overwhelmed</button>
+          <button class="mood-button" type="button" data-mood="curious" aria-pressed="false"><span class="mood-icon" aria-hidden="true">🔭</span> Curious</button>
+        </div>
+      </fieldset>
+
+      <section class="result" aria-live="polite" aria-atomic="true">
+        <div class="art-frame" id="art" role="img" aria-label="Abstract artwork will appear here"></div>
+        <div class="result-copy">
+          <h2 id="art-title">Your canvas is ready</h2>
+          <p id="art-description">Pick a mood above to create a one-of-a-kind abstract piece. The artwork uses only simple shapes, patterns, and color.</p>
+          <div class="actions">
+            <button class="action-button" id="another" type="button" disabled>Make another</button>
+            <button class="action-button secondary" id="save" type="button" disabled>Save artwork</button>
+          </div>
+        </div>
+      </section>
+      <p class="note">Made from shapes and color, right here in your browser.</p>
+    </section>
+  </main>
+
+  <script>
+    // Fixed mood settings and abstract SVG shapes keep every result controlled and age-appropriate.
+    const moods = {
+      joyful: {
+        title: "A little burst of joy",
+        description: "Warm sunlight, lively circles, and bright, open space.",
+        colors: ["#ffd166", "#ef8354", "#f7a8a8", "#fff2c6", "#3e8c78"],
+        art: joyfulArt
+      },
+      calm: {
+        title: "A softer kind of calm",
+        description: "Cool water tones and slow, easy curves for a quiet moment.",
+        colors: ["#9bc7c7", "#5d91a0", "#d9ebe4", "#b4c9e5", "#f7f1d2"],
+        art: calmArt
+      },
+      sad: {
+        title: "Gentle blue",
+        description: "A rainy palette with a small glow held safely in the center.",
+        colors: ["#667da8", "#435b83", "#b5c8df", "#f5d88e", "#dce6ef"],
+        art: sadArt
+      },
+      energetic: {
+        title: "Color in motion",
+        description: "Bold color and playful movement for all that extra energy.",
+        colors: ["#ff6b5f", "#f6bd60", "#7656a6", "#f5e8cf", "#3f9c91"],
+        art: energeticArt
+      },
+      overwhelmed: {
+        title: "A quiet place to land",
+        description: "Soft layers gather around one steady center. Take it one moment at a time.",
+        colors: ["#b7c9bc", "#718f91", "#e7d9b5", "#d6c9dc", "#f4eee1"],
+        art: overwhelmedArt
+      },
+      curious: {
+        title: "A window of wonder",
+        description: "A little orbit of color, with room for new questions to wander.",
+        colors: ["#6a5c9e", "#7db8aa", "#edc77a", "#e6d7ee", "#394f68"],
+        art: curiousArt
+      }
+    };
+
+    const artEl = document.getElementById("art");
+    const titleEl = document.getElementById("art-title");
+    const descriptionEl = document.getElementById("art-description");
+    const anotherButton = document.getElementById("another");
+    const saveButton = document.getElementById("save");
+    let selectedMood = null;
+    let currentSvg = "";
+    let variation = 0;
+
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+    function circle(cx, cy, r, fill, opacity = 1) {
+      return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" opacity="${opacity}"/>`;
+    }
+    function path(d, stroke, width, opacity = 1, fill = "none") {
+      return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" opacity="${opacity}"/>`;
+    }
+    function makeSvg(mood) {
+      const c = mood.colors;
+      const id = `wash-${Math.random().toString(36).slice(2, 9)}`;
+      let shapes = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><radialGradient id="glow-${id}"><stop stop-color="${c[3]}" stop-opacity=".9"/><stop offset="1" stop-color="${c[3]}" stop-opacity="0"/></radialGradient></defs><rect width="800" height="540" fill="url(#${id})"/>`;
+      shapes += mood.art(c, id);
+      for (let i = 0; i < 15; i++) {
+        shapes += circle(rand(24, 776).toFixed(1), rand(24, 516).toFixed(1), rand(2, 7).toFixed(1), pick(c), rand(.18, .52).toFixed(2));
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="Abstract ${escapeXml(mood.title)} artwork"><title>${escapeXml(mood.title)}</title>${shapes}</svg>`;
+    }
+    function escapeXml(value) {
+      return value.replace(/[<>&"']/g, char => ({"<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&apos;"}[char]));
+    }
+    function joyfulArt(c, id) {
+      let s = `<circle cx="410" cy="245" r="190" fill="url(#glow-${id})"/>`;
+      for (let i = 0; i < 16; i++) {
+        const a = (Math.PI * 2 * i) / 16;
+        const x1 = 400 + Math.cos(a) * 125, y1 = 250 + Math.sin(a) * 125;
+        const x2 = 400 + Math.cos(a) * rand(165, 215), y2 = 250 + Math.sin(a) * rand(165, 215);
+        s += path(`M${x1} ${y1} L${x2} ${y2}`, c[3], rand(4, 10), .8);
+      }
+      s += circle(400, 250, 105, c[2], .97) + circle(365, 220, 10, c[1]) + circle(435, 220, 10, c[1]);
+      s += path("M360 275 Q400 325 440 275", c[1], 9, 1);
+      for (let i = 0; i < 5; i++) s += `<ellipse cx="${rand(80,720)}" cy="${rand(80,470)}" rx="${rand(20,55)}" ry="${rand(8,18)}" fill="${pick(c)}" opacity=".65" transform="rotate(${rand(-40,40)} 400 270)"/>`;
+      return s;
+    }
+    function calmArt(c, id) {
+      let s = circle(590, 145, 100, `url(#glow-${id})`, .95) + circle(590, 145, 56, c[4], .9);
+      for (let i = 0; i < 5; i++) {
+        const y = 300 + i * 48;
+        s += path(`M0 ${y} C150 ${y-55} 250 ${y+50} 400 ${y} S650 ${y-45} 800 ${y+5}`, c[i % c.length], rand(20, 44), .72, c[i % c.length]);
+      }
+      for (let i = 0; i < 9; i++) s += circle(rand(35,760), rand(45,255), rand(2,4), c[4], .8);
+      return s;
+    }
+    function sadArt(c, id) {
+      let s = `<circle cx="400" cy="270" r="205" fill="url(#glow-${id})"/>`;
+      s += `<path d="M0 355 Q170 290 340 365 T800 330 V540 H0Z" fill="${c[1]}" opacity=".5"/><path d="M0 430 Q200 360 390 430 T800 400 V540 H0Z" fill="${c[0]}" opacity=".68"/>`;
+      s += circle(400, 265, 92, c[3], .93);
+      for (let i = 0; i < 12; i++) {
+        const x = 60 + i * 62 + rand(-12,12), y = rand(80, 220);
+        s += path(`M${x} ${y} l-12 ${rand(22,42)}`, c[4], 4, .38);
+      }
+      return s;
+    }
+    function energeticArt(c, id) {
+      let s = `<circle cx="400" cy="270" r="230" fill="url(#glow-${id})"/>`;
+      for (let i = 0; i < 19; i++) {
+        const a = Math.PI * 2 * i / 19, r1 = 90, r2 = rand(205, 310);
+        s += path(`M${400+Math.cos(a)*r1} ${270+Math.sin(a)*r1} L${400+Math.cos(a)*r2} ${270+Math.sin(a)*r2}`, pick(c), rand(4, 11), .78);
+      }
+      s += circle(400,270,82,c[3],.92) + circle(400,270,36,c[0],.95);
+      for (let i=0; i<8; i++) {
+        const x=rand(55,745), y=rand(55,485), size=rand(14,33);
+        s += `<path d="M${x} ${y-size} L${x+size} ${y+size} L${x-size} ${y+size} Z" fill="${pick(c)}" opacity=".8"/>`;
+      }
+      return s;
+    }
+    function overwhelmedArt(c, id) {
+      let s = `<circle cx="400" cy="270" r="250" fill="url(#glow-${id})"/>`;
+      for (let i=0; i<5; i++) s += `<circle cx="400" cy="270" r="${210-i*35}" fill="none" stroke="${c[i % c.length]}" stroke-width="${rand(8,19)}" opacity=".38"/>`;
+      s += circle(400,270,64,c[4],.94) + circle(400,270,23,c[2],.95);
+      for (let i=0; i<10; i++) {
+        const a = Math.PI*2*i/10, r=rand(175,235), x=400+Math.cos(a)*r, y=270+Math.sin(a)*r;
+        s += circle(x.toFixed(1),y.toFixed(1),rand(8,17).toFixed(1),pick(c),.52);
+      }
+      return s;
+    }
+    function curiousArt(c, id) {
+      let s = `<circle cx="400" cy="270" r="235" fill="url(#glow-${id})"/>`;
+      s += `<ellipse cx="400" cy="270" rx="245" ry="92" fill="none" stroke="${c[3]}" stroke-width="8" opacity=".6" transform="rotate(-24 400 270)"/>`;
+      s += `<ellipse cx="400" cy="270" rx="182" ry="70" fill="none" stroke="${c[4]}" stroke-width="6" opacity=".6" transform="rotate(27 400 270)"/>`;
+      s += circle(400,270,92,c[0],.92) + circle(371,242,19,c[3],.72) + circle(430,298,11,c[1],.95);
+      for(let i=0;i<7;i++) {
+        const x=rand(70,730), y=rand(60,480), r=rand(5,10);
+        s += path(`M${x-r*1.8} ${y} H${x+r*1.8} M${x} ${y-r*1.8} V${y+r*1.8}`, c[3], 3, .8);
+      }
+      return s;
+    }
+    function createArt(moodKey) {
+      selectedMood = moodKey;
+      const mood = moods[moodKey];
+      variation++;
+      document.querySelectorAll(".mood-button").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.mood === moodKey));
+      });
+      currentSvg = makeSvg(mood);
+      artEl.innerHTML = currentSvg;
+      titleEl.textContent = variation === 1 ? mood.title : `${mood.title} · version ${variation}`;
+      descriptionEl.textContent = mood.description;
+      anotherButton.disabled = false;
+      saveButton.disabled = false;
+    }
+    document.getElementById("moods").addEventListener("click", event => {
+      const button = event.target.closest("button[data-mood]");
+      if (button) createArt(button.dataset.mood);
+    });
+    anotherButton.addEventListener("click", () => { if (selectedMood) createArt(selectedMood); });
+    saveButton.addEventListener("click", () => {
+      if (!currentSvg) return;
+      const blob = new Blob([currentSvg], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `mood-art-${selectedMood}.svg`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
