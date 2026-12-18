@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunday Funnies</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive;
+            background: #fff4d6;
+            color: #222;
+        }
+
+        header {
+            background: #ffcf33;
+            text-align: center;
+            padding: 30px 15px;
+            border-bottom: 6px solid #222;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 3px 3px white;
+        }
+
+        header p {
+            font-size: 18px;
+            margin-bottom: 0;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .comic {
+            background: white;
+            border: 5px solid #222;
+            padding: 15px;
+            box-shadow: 8px 8px 0px #222;
+        }
+
+        .comic-title {
+            text-align: center;
+            font-size: 30px;
+            margin: 5px 0 20px;
+            color: #e84b35;
+        }
+
+        .panels {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .panel {
+            border: 4px solid #222;
+            min-height: 180px;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .panel:nth-child(1) {
+            background: #b9e8ff;
+        }
+
+        .panel:nth-child(2) {
+            background: #ffd2dc;
+        }
+
+        .panel:nth-child(3) {
+            background: #c9f5c3;
+        }
+
+        .panel:nth-child(4) {
+            background: #ffe69b;
+        }
+
+        .emoji {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .speech {
+            background: white;
+            border: 2px solid #222;
+            border-radius: 20px;
+            padding: 10px;
+            margin-top: 8px;
+            max-width: 95%;
+            font-weight: bold;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: #e84b35;
+            color: white;
+            border: 3px solid #222;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 #222;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #ffcf33;
+            color: #222;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 550px) {
+            .panels {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📰 Sunday Funnies!</h1>
+    <p>Your weekly dose of laughs, jokes, and silly comics!</p>
+</header>
+
+<div class="container">
+
+    <div class="comic">
+        <h2 class="comic-title" id="comicTitle">
+            The Daily Giggle
+        </h2>
+
+        <div class="panels" id="comicPanels">
+
+            <div class="panel">
+                <div class="emoji">🐶</div>
+                <div class="speech">Why are you staring at me?</div>
+            </div>
+
+            <div class="panel">
+                <div class="emoji">🐱</div>
+                <div class="speech">I'm waiting for you to do something funny.</div>
+            </div>
+
+            <div class="panel">
+                <div class="emoji">🐶</div>
+                <div class="speech">I can do tricks!</div>
+            </div>
+
+            <div class="panel">
+                <div class="emoji">🐱</div>
+                <div class="speech">That's funny. You already are a trick.</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button onclick="generateComic()">
+            🎲 Generate New Comic!
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    Made for laughs. Published every Sunday! 😂
+</footer>
+
+<script>
+
+const comics = [
+    {
+        title: "The Lazy Cat",
+        emojis: ["🐱", "🐶", "🐱", "🐶"],
+        lines: [
+            "Why don't you ever chase mice?",
+            "I'm on a strict no-running diet.",
+            "But you're a cat!",
+            "Exactly. I'm a CAT-alyst for relaxation."
+        ]
+    },
+    {
+        title: "Homework Trouble",
+        emojis: ["👦", "📚", "👦", "🤖"],
+        lines: [
+            "Did you finish your homework?",
+            "No, my pencil broke.",
+            "You have another pencil!",
+            "Yes, but I don't want to hurt its feelings."
+        ]
+    },
+    {
+        title: "The Smart Dog",
+        emojis: ["🐶", "👨", "🐶", "🐶"],
+        lines: [
+            "Who's a good boy?",
+            "I am!",
+            "Can you do math?",
+            "Sure! Treats minus sharing equals happiness."
+        ]
+    },
+    {
+        title: "Alien Vacation",
+        emojis: ["👽", "🌎", "👨‍🚀", "👽"],
+        lines: [
+            "How do you like Earth?",
+            "It's okay, but the Wi-Fi is terrible.",
+            "What did you expect?",
+            "I'm from a galaxy with five bars everywhere!"
+        ]
+    },
+    {
+        title: "The Talking Pizza",
+        emojis: ["🍕", "👨", "🍕", "😂"],
+        lines: [
+            "Why are you looking at me?",
+            "Because you're looking delicious!",
+            "That's cheesy!",
+            "Hey, that's my line!"
+        ]
+    },
+    {
+        title: "The Alarm Clock",
+        emojis: ["⏰", "😴", "⏰", "😎"],
+        lines: [
+            "Wake up! It's Monday!",
+            "I don't believe you.",
+            "It's really Monday!",
+            "Then why does my bed feel like Sunday?"
+        ]
+    }
+];
+
+function generateComic() {
+
+    const randomIndex = Math.floor(
+        Math.random() * comics.length
+    );
+
+    const comic = comics[randomIndex];
+
+    document.getElementById("comicTitle").textContent =
+        comic.title;
+
+    const panels = document.getElementById("comicPanels");
+
+    panels.innerHTML = "";
+
+    for (let i = 0; i < 4; i++) {
+
+        const panel = document.createElement("div");
+
+        panel.className = "panel";
+
+        panel.innerHTML = `
+            <div class="emoji">${comic.emojis[i]}</div>
+            <div class="speech">${comic.lines[i]}</div>
+        `;
+
+        panels.appendChild(panel);
+    }
+}
+
+</script>
+
+</body>
+</html>
