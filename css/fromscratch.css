@@ -1,0 +1,85 @@
+body {
+    background-color: lightgoldenrodyellow;
+    margin: 0;
+    font-family: Georgia, serif;
+}
+
+.masthead {
+    background-color: lightyellow;
+    min-height: 300px;
+    padding: 100px 20px 40px;
+    text-align: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 6.25rem);
+    font-family: 'Dancing Script', cursive;
+    color: black;
+}
+
+h2 { margin-bottom: 5px; text-align: center; }
+
+.art-gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 40px 20px;
+}
+
+.art-gallery img {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 24px;
+}
+
+ul { margin-top: 5px; }
+
+.center-list {
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 20px auto;
+    text-align: left;
+}
+
+.video {
+    display: block;
+    width: min(560px, 100%);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 24px auto;
+    border: 0;
+}
+
+.graph {
+    display: flex;
+    justify-content: center;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.button, .mood-button {
+    position: fixed;
+    top: 10px;
+    z-index: 1000;
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+}
+
+.button { left: 20px; }
+.mood-button { right: 20px; }
+.button:hover, .mood-button:hover { background-color: #555; }
+
+@media (max-width: 600px) {
+    .masthead { padding-top: 110px; }
+    .art-gallery { gap: 18px; padding: 24px 12px; }
+}
